@@ -1,0 +1,192 @@
+.hero {
+    padding: var(--spacing-xl) 0;
+    overflow: hidden;
+}
+
+.hero-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-2xl);
+    align-items: center;
+    margin-bottom: var(--spacing-2xl);
+}
+
+/* Hero Text */
+.hero-text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.hero-title {
+    font-size: 60px;
+    font-weight: 500;
+    line-height: 1.1;
+    color: var(--color-dark);
+    margin-bottom: var(--spacing-sm);
+}
+
+.hero-description {
+    font-size: 20px;
+    line-height: 1.6;
+    color: var(--color-dark);
+    margin-bottom: var(--spacing-md);
+    max-width: 500px;
+}
+
+/* Hero Illustration */
+.hero-illustration {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.illustration-wrapper {
+    width: 100%;
+    max-width: 400px;
+    position: relative;
+}
+
+.hero-svg {
+    width: 100%;
+    height: auto;
+}
+
+/* Floating Animation for Icons */
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+.float-icon {
+    animation: float 3s ease-in-out infinite;
+}
+
+/* Megaphone Animation */
+@keyframes pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+.megaphone {
+    animation: pulse 2s ease-in-out infinite;
+    transform-origin: center;
+}
+
+/* Brand Logos */
+.hero-brands {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-lg);
+    padding: var(--spacing-lg) 0;
+    flex-wrap: wrap;
+    opacity: 0.7;
+}
+
+.brand-item {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--color-dark);
+    opacity: 0;
+    animation: fadeIn 0.6s ease-out forwards;
+    transition: all var(--transition-normal);
+    padding: var(--spacing-sm);
+}
+
+.brand-item:hover {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+.brand-name {
+    display: block;
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+/* Responsive Styles */
+@media (max-width: 1024px) {
+    .hero-title {
+        font-size: 48px;
+    }
+
+    .hero-description {
+        font-size: 18px;
+    }
+
+    .hero-brands {
+        gap: var(--spacing-md);
+    }
+
+    .brand-item {
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero {
+        padding: var(--spacing-lg) 0;
+    }
+
+    .hero-content {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-lg);
+    }
+
+    .hero-text {
+        text-align: center;
+        align-items: center;
+    }
+
+    .hero-title {
+        font-size: 36px;
+    }
+
+    .hero-description {
+        font-size: 16px;
+        max-width: 100%;
+    }
+
+    .illustration-wrapper {
+        max-width: 300px;
+    }
+
+    .hero-brands {
+        justify-content: center;
+        gap: var(--spacing-sm);
+    }
+
+    .brand-item {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-title {
+        font-size: 32px;
+    }
+
+    .hero-brands {
+        gap: var(--spacing-xs);
+    }
+
+    .brand-item {
+        font-size: 14px;
+        padding: var(--spacing-xs);
+    }
+}

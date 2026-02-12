@@ -1,0 +1,194 @@
+.process {
+    background-color: var(--color-white);
+}
+
+.process-steps {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+/* Process Step */
+.process-step {
+    background-color: var(--color-light-grey);
+    border: 1px solid var(--color-dark);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: all var(--transition-normal);
+    opacity: 0;
+    animation: fadeIn 0.6s ease-out forwards;
+}
+
+.process-step.active {
+    background-color: var(--color-primary);
+    box-shadow: var(--shadow-md);
+}
+
+/* Step Header */
+.step-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--spacing-lg);
+    cursor: pointer;
+    user-select: none;
+    transition: all var(--transition-fast);
+}
+
+.step-header:hover {
+    background-color: rgba(0, 0, 0, 0.02);
+}
+
+.process-step.active .step-header:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+.step-title-wrapper {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.step-number {
+    font-size: 60px;
+    font-weight: 500;
+    line-height: 1;
+    color: var(--color-dark);
+}
+
+.step-title {
+    font-size: 30px;
+    font-weight: 500;
+    margin: 0;
+    color: var(--color-dark);
+}
+
+/* Step Toggle Button */
+.step-toggle {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background-color: var(--color-light-grey);
+    border: 1px solid var(--color-dark);
+    font-size: 36px;
+    font-weight: 300;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition-normal);
+    color: var(--color-dark);
+    flex-shrink: 0;
+}
+
+.process-step.active .step-toggle {
+    background-color: var(--color-white);
+    transform: rotate(180deg);
+}
+
+.step-toggle:hover {
+    transform: scale(1.1);
+    box-shadow: var(--shadow-sm);
+}
+
+.process-step.active .step-toggle:hover {
+    transform: rotate(180deg) scale(1.1);
+}
+
+/* Step Content */
+.step-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height var(--transition-slow);
+}
+
+.step-content.expanded {
+    max-height: 500px;
+}
+
+.step-divider {
+    height: 1px;
+    background-color: var(--color-dark);
+    margin: 0 var(--spacing-lg);
+}
+
+.step-description {
+    padding: var(--spacing-lg);
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--color-dark);
+    margin: 0;
+}
+
+/* Responsive Styles */
+@media (max-width: 1024px) {
+    .step-number {
+        font-size: 48px;
+    }
+
+    .step-title {
+        font-size: 26px;
+    }
+
+    .step-toggle {
+        width: 50px;
+        height: 50px;
+        font-size: 32px;
+    }
+}
+
+@media (max-width: 768px) {
+    .step-header {
+        padding: var(--spacing-md);
+    }
+
+    .step-title-wrapper {
+        gap: var(--spacing-sm);
+    }
+
+    .step-number {
+        font-size: 36px;
+    }
+
+    .step-title {
+        font-size: 20px;
+    }
+
+    .step-toggle {
+        width: 42px;
+        height: 42px;
+        font-size: 28px;
+    }
+
+    .step-description {
+        padding: var(--spacing-md);
+        font-size: 16px;
+    }
+
+    .step-divider {
+        margin: 0 var(--spacing-md);
+    }
+}
+
+@media (max-width: 480px) {
+    .step-header {
+        padding: var(--spacing-sm);
+    }
+
+    .step-number {
+        font-size: 30px;
+    }
+
+    .step-title {
+        font-size: 18px;
+    }
+
+    .step-toggle {
+        width: 36px;
+        height: 36px;
+        font-size: 24px;
+    }
+
+    .step-description {
+        font-size: 14px;
+    }
+}
